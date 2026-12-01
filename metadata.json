@@ -1,0 +1,6 @@
+{
+  "name": "Rehoboth Gathering Place",
+  "description": "Family-owned, modern 2,500+ sq. ft. event venue in North Phoenix, Arizona hosting weddings, quinceañeras, corporate events, and gatherings up to 180 guests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

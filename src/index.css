@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand: #2DD4BF;
+  --color-brand-bright: #5EEAD4;
+  --color-brand-mid: #14B8A6;
+  --color-brand-deep: #0D9488;
+  --color-brand-dark: #0F766E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature luminous brand surface matching UI inspo with #2DD4BF */
+.brand-hero-surface {
+  background:
+    radial-gradient(90% 85% at 50% 8%, rgba(167, 243, 232, 0.72) 0%, rgba(45, 212, 191, 0.15) 45%, transparent 72%),
+    radial-gradient(65% 75% at 15% 85%, rgba(13, 148, 136, 0.9) 0%, transparent 65%),
+    radial-gradient(65% 75% at 88% 85%, rgba(15, 118, 110, 0.92) 0%, transparent 65%),
+    linear-gradient(155deg, #5EEAD4 0%, #2DD4BF 38%, #14B8A6 75%, #0D9488 100%);
+}
+
+:is(.dark) .brand-hero-surface {
+  background:
+    radial-gradient(85% 80% at 50% 6%, rgba(45, 212, 191, 0.42) 0%, rgba(20, 184, 166, 0.14) 48%, transparent 74%),
+    radial-gradient(65% 75% at 15% 85%, rgba(15, 118, 110, 0.85) 0%, transparent 65%),
+    radial-gradient(65% 75% at 88% 85%, rgba(17, 94, 89, 0.92) 0%, transparent 65%),
+    linear-gradient(155deg, #0F766E 0%, #0D5C56 42%, #083331 80%, #051F1E 100%);
+}
+
+.brand-card-surface {
+  background:
+    radial-gradient(85% 90% at 75% 15%, rgba(153, 246, 228, 0.55) 0%, transparent 60%),
+    linear-gradient(145deg, #2DD4BF 0%, #14B8A6 55%, #0D9488 100%);
+}
+
+:is(.dark) .brand-card-surface {
+  background:
+    radial-gradient(85% 90% at 75% 15%, rgba(45, 212, 191, 0.32) 0%, transparent 60%),
+    linear-gradient(145deg, #0D9488 0%, #0F766E 55%, #115E59 100%);
+}
+
+.brand-banner-surface {
+  background:
+    radial-gradient(65% 110% at 50% 0%, rgba(153, 246, 228, 0.6) 0%, transparent 65%),
+    linear-gradient(135deg, #2DD4BF 0%, #14B8A6 52%, #0D9488 100%);
+}
+
+:is(.dark) .brand-banner-surface {
+  background:
+    radial-gradient(65% 110% at 50% 0%, rgba(45, 212, 191, 0.35) 0%, transparent 65%),
+    linear-gradient(135deg, #0F766E 0%, #115E59 55%, #083331 100%);
+}
+
+/* Subtle architectural grid background for alternating sections */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+:is(.dark) .architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
